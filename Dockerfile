@@ -12,6 +12,8 @@ RUN python -m venv $VIRTUAL_ENV \
 
 RUN groupadd -r appuser && useradd -l -r -g appuser appuser
 RUN mkdir /tmp/chroma_index && chown -R appuser:appuser /tmp/chroma_index /app
+
+ENV HOME="/tmp"
 USER appuser
 
 COPY . .
