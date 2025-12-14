@@ -1,0 +1,21 @@
+# CORE RAG LIBRARIES
+# LangChain core package
+langchain
+# LangChain package for ChromaDB (Vector Store)
+langchain-chroma
+# LangChain package for Google Gemini (LLM/Chat Model)
+langchain-google-genai
+# ChromaDB persistence/core
+chromadb
+# Embedding model
+langchain-community
+
+# CLOUD & IO
+# Google Cloud Storage library for interacting with the bucket
+google-cloud-storage
+# Handles environment variables
+python-dotenv
+
+# FRONTEND & SERVER
+# Streamlit for the user interface
+streamlit
