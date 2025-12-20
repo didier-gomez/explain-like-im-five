@@ -5,15 +5,15 @@ sys.modules['sqlite3'] = sys.modules.pop('pysqlite3')
 import functions_framework
 import os
 import shutil
+
+# FIXED IMPORTS:
 from langchain_community.document_loaders import WebBaseLoader
-from langchain.text_splitter import RecursiveCharacterTextSplitter
+from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_chroma import Chroma
 from langchain_google_genai import GoogleGenerativeAIEmbeddings
 
-# Import your GCS utility (P3)
 from gcs_persistence import save_chroma_to_gcs, LOCAL_CHROMA_PATH
 
-# 1. Configuration with Metadata Tags
 
 SOURCES_BY_AGE = {
     5: [
