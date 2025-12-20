@@ -1,16 +1,18 @@
-# CORE RAG
-langchain
+# CLOUD FUNCTION CORE
+functions-framework
+
+# DATA COLLECTION (SCRAPING)
+beautifulsoup4
 langchain-community
-langchain-google-genai
+
+# CORE RAG (INGESTION SIDE)
+langchain
+langchain-text-splitters
 langchain-chroma
+langchain-google-genai
 chromadb
 
-# DATA & UTILS
-beautifulsoup4
+# CLOUD & PERSISTENCE
 google-cloud-storage
 python-dotenv
 pysqlite3-binary
-functions-framework
-
-# FRONTEND
-streamlit
