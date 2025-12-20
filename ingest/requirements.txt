@@ -1,0 +1,16 @@
+# CORE RAG
+langchain
+langchain-community
+langchain-google-genai
+langchain-chroma
+chromadb
+
+# DATA & UTILS
+beautifulsoup4
+google-cloud-storage
+python-dotenv
+pysqlite3-binary
+functions-framework
+
+# FRONTEND
+streamlit
