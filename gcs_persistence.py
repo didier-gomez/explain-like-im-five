@@ -47,3 +47,24 @@ def load_chroma_from_gcs():
         if download_path and os.path.exists(download_path): 
             os.remove(download_path)
             print(f"Cleaned up temporary file: {download_path}")
+
+def save_chroma_to_gcs():
+    """Compresses the local Chroma DB directory and uploads it to GCS."""
+    print(f"Compressing {LOCAL_CHROMA_PATH} and uploading to GCS...")
+    
+    # 1. Create a zip archive of the local Chroma directory
+    zip_path = "/tmp/" + GCS_ZIP_NAME
+    with zipfile.ZipFile(zip_path, 'w', zipfile.ZIP_DEFLATED) as zipf:
+        for root, _, files in os.walk(LOCAL_CHROMA_PATH):
+            for file in files:
+                file_path = os.path.join(root, file)
+                # Ensure path in zip is relative to the base directory
+                zipf.write(file_path, os.path.relpath(file_path, os.path.dirname(LOCAL_CHROMA_PATH)))
+    
+    # 2. Upload the zip file to GCS
+    storage_client = storage.Client()
+    bucket = storage_client.bucket(GCS_BUCKET_NAME)
+    blob = bucket.blob(GCS_ZIP_NAME)
+    
+    blob.upload_from_filename(zip_path)
+    print(f"Successfully uploaded {GCS_ZIP_NAME} to gs://{GCS_BUCKET_NAME}")
