@@ -1,21 +1,23 @@
 # CORE RAG LIBRARIES
-# LangChain core package
 langchain
-# LangChain package for ChromaDB (Vector Store)
-langchain-chroma
-# LangChain package for Google Gemini (LLM/Chat Model)
-langchain-google-genai
-# ChromaDB persistence/core
-chromadb
-# Embedding model
 langchain-community
+langchain-core
+langchain-text-splitters
+langchain-chroma
+langchain-google-genai
+chromadb
 
-# CLOUD & IO
-# Google Cloud Storage library for interacting with the bucket
+# DATA & MODELS
+# Required for WebBaseLoader
+beautifulsoup4
+# Required for BGE Embeddings
+sentence-transformers
+
+# CLOUD & DB FIXES
 google-cloud-storage
-# Handles environment variables
 python-dotenv
+# Required for Chroma on Linux/Cloud Shell (Debian)
+pysqlite3-binary
 
-# FRONTEND & SERVER
-# Streamlit for the user interface
+# FRONTEND
 streamlit
