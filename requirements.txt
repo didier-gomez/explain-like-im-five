@@ -1,23 +1,16 @@
-# CORE RAG LIBRARIES
+# CORE RAG
 langchain
 langchain-community
-langchain-core
-langchain-text-splitters
-langchain-chroma
 langchain-google-genai
+langchain-chroma
 chromadb
 
-# DATA & MODELS
-# Required for WebBaseLoader
+# DATA & UTILS
 beautifulsoup4
-# Required for BGE Embeddings
-sentence-transformers
-
-# CLOUD & DB FIXES
 google-cloud-storage
 python-dotenv
-# Required for Chroma on Linux/Cloud Shell (Debian)
 pysqlite3-binary
+functions-framework
 
 # FRONTEND
 streamlit

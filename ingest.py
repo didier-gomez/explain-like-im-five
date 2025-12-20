@@ -1,14 +1,19 @@
+__import__('pysqlite3')
+import sys
+sys.modules['sqlite3'] = sys.modules.pop('pysqlite3')
+
+import functions_framework
 import os
+import shutil
 from langchain_community.document_loaders import WebBaseLoader
 from langchain.text_splitter import RecursiveCharacterTextSplitter
-from langchain_community.vectorstores import Chroma
-from langchain_community.embeddings import HuggingFaceBgeEmbeddings
-# Import our persistence utility
+from langchain_chroma import Chroma
+from langchain_google_genai import GoogleGenerativeAIEmbeddings
+
+# Import your GCS utility (P3)
 from gcs_persistence import save_chroma_to_gcs, LOCAL_CHROMA_PATH
 
-# --- Categorized Sources ---
-# Specific subpages curated for factual density and age-appropriate vocabulary.
-# Domains: Astronomy, Biology, History, Physics, and Earth Science.
+# 1. Configuration with Metadata Tags
 
 SOURCES_BY_AGE = {
     5: [
@@ -93,32 +98,39 @@ SOURCES_BY_AGE = {
     ]
 }
 
-def ingest_documents():
-    all_chunks = []
-    embeddings = HuggingFaceBgeEmbeddings(model_name="BAAI/bge-small-en-v1.5")
+
+@functions_framework.http
+def run_ingestion(request):
+    """HTTP Cloud Function entry point."""
+    print("--- Starting Ingestion via Cloud Function ---")
     
+    # 2. Use Google AI for Embeddings
+    # This calls an API instead of running a local 1GB model
+    embeddings = GoogleGenerativeAIEmbeddings(model="models/text-embedding-004")
+    
+    all_chunks = []
     for age, urls in SOURCES_BY_AGE.items():
-        print(f"Processing sources for Age {age}...")
         loader = WebBaseLoader(urls)
         docs = loader.load()
         
-        text_splitter = RecursiveCharacterTextSplitter(chunk_size=1000, chunk_overlap=100)
+        text_splitter = RecursiveCharacterTextSplitter(chunk_size=800, chunk_overlap=100)
         chunks = text_splitter.split_documents(docs)
         
-        # 🌟 THE KEY STEP: Add metadata to every chunk
         for chunk in chunks:
             chunk.metadata["target_age"] = age
-            
         all_chunks.extend(chunks)
 
-    # Now create the DB with the tagged chunks
+    # 3. Create Vector Store in /tmp (Ephemeral storage)
+    if os.path.exists(LOCAL_CHROMA_PATH):
+        shutil.rmtree(LOCAL_CHROMA_PATH)
+        
     db = Chroma.from_documents(
         all_chunks, 
         embeddings, 
         persist_directory=LOCAL_CHROMA_PATH
     )
-    db.persist()
-    save_chroma_to_gcs()  
-
-if __name__ == "__main__":
-    ingest_documents()
+    
+    # 4. Sync to GCS
+    save_chroma_to_gcs()
+    
+    return "Ingestion Successful. Index uploaded to GCS.", 200
